@@ -148,3 +148,18 @@ useWindowsOrderedByWorld
     <wpWindowsManagementNamed: 'World order'>
     self windowsManaged: self windowsOrderedByWorld
 ~~~
+
+### A (stupid) example: no order ordering method
+A simple (but stupid) example would be to extend WPModel by adding an ordering
+method that shuffle the windows order at opening. This example should not be
+implemented in real life, this is just to show how to create an ordering method.
+
+The code yould be as simple as this:
+~~~
+useWindowsShuffled
+    <wpWindowsManagementNamed: 'No order (shuffle)'>
+    self windowsManaged: self windowsOrderedByWorld shuffled
+~~~
+
+Once this method is saved, the 'No order (shuffle)' choice appears in the
+setting's list.
