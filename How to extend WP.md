@@ -1,7 +1,7 @@
 This page provides documentation about how to extends the Windows Previewer.
 
 ## Creating you own view
-## Listening to WPModel announcements
+### Listening to WPModel announcements
 WindowsPreviewer graphical elements are all listening to the announcements of a WPModel object to update their state.
 The following list contains the announcements that can be announced by a WPModel:
 
@@ -21,7 +21,7 @@ Each graphical element must uses WPModelListener trait and override the followin
 
 These methods receive the corresponding announcement when they are called.
 
-## Making the view appear in the Setting browser
+### Making the view appear in the Setting browser
 To let the user enable/disable the view you created and let WPModel know it can use your view, you have to make it use WPViewSetting trait.
 This trait adds methods on the class side and some of them need to be overrided:
 
@@ -31,11 +31,11 @@ This trait adds methods on the class side and some of them need to be overrided:
 | #isActivated  | Returns true if the view is enabled, else returns false.                       |
 | #wpSettingOn: | Create the setting node in the setting browser using #buildSettingNamed:with:. |
 
-## Example: WPTaskbarTasksHighlighter
+### Example: WPTaskbarTasksHighlighter
 As an example we will explain how WPTaskbarTasksHighlighter is implemented.
 This view highlight the taskbar task's button associated with the window currently selected.
 
-### WPButtonHighlighterMorph
+#### WPButtonHighlighterMorph
 First of all we create an object that inherits from Morph and have the duty to highlight a button given as parameter:
 ~~~
 Morph subclass: #WPButtonHighlighterMorph
@@ -63,7 +63,7 @@ highlightButton: aButton
 
 Now we are ready to implement our view.
 
-### WPTaskbarTasksHighlighter
+#### WPTaskbarTasksHighlighter
 Let's create our object that uses WPModelListener and WPViewSetting traits:
 ~~~
 Object subclass: #WPTaskbarTasksHighlighter
@@ -80,7 +80,7 @@ initialize
     buttonHighlighter := WPButtonHighlighterMorph new
 ~~~
 
-#### Reacting to announcements
+##### Reacting to announcements
 Now, we define the behavior of the object when the previewer open (it adds the buttonHighlighter as submorph of the background):
 ~~~
 handleOpenRequest: aWPOpenRequest
@@ -100,7 +100,7 @@ handleWindowSelected: aWPThumbnailSelected
         highlightButton: (aWPThumbnailSelected window worldTaskbar buttonForMorph: aWPThumbnailSelected window)
 ~~~
 
-#### Appearing in the Settings browser
+##### Appearing in the Settings browser
 To do that, we go the class side of WPTaskbarTasksHighlighter and override the following methods:
 
 - #activate: and #isActivated to let know if the view is activated or not.
@@ -123,5 +123,5 @@ wpSettingOn: aBuilder
         description: 'Activate the taskbar tasks highlighter' translated
 ~~~
 
-### Finished
+#### Finished
 The example is now complete. It is already implemented in the 'WindowsPreviewer-Highlighter' package, have a look!
