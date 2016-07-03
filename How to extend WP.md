@@ -125,3 +125,26 @@ wpSettingOn: aBuilder
 
 #### Finished
 The example is now complete. It is already implemented in the 'WindowsPreviewer-Highlighter' package, have a look!
+
+## Add a windows ordering method
+It is possible to change the order used by the windows previewer to sort windows
+in World at opening.
+
+To do that, just add a method (as an extension) to WPModel that will be called
+at the previewer opening (to collect windows to use). This method must holds the
+pragma #wpWindowsManagementNamed: with as argument the name of the method.
+
+For example, look at the default windows ordering methods implemented in WPModel:
+- #useWindowsOrderedByTaskbar
+~~~
+useWindowsOrderedByTaskbar
+    <wpWindowsManagementNamed: 'Taskbar order'>
+    self windowsManaged: self windowsOrderedByTaskbar
+~~~
+
+- #useWindowsOrderedByWorld
+~~~
+useWindowsOrderedByWorld
+    <wpWindowsManagementNamed: 'World order'>
+    self windowsManaged: self windowsOrderedByWorld
+~~~
