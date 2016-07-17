@@ -1,8 +1,8 @@
-Welcome to the WindowsPreviewer wiki!
+Welcome to the Mirage wiki!
 
-The wiki is here to gather documentation for WindowsPreviewer developers.
+The wiki is here to gather documentation for Mirage developers.
 
-- [How to contribute](https://github.com/juliendelplanque/WindowsPreviewer/wiki/How-to-contribute).
-- [How to extend WP](https://github.com/juliendelplanque/WindowsPreviewer/wiki/How-to-extend-WP).
-    - [Creating you own view](https://github.com/juliendelplanque/WindowsPreviewer/wiki/How-to-extend-WP#creating-you-own-view)
-    - [Add a windows ordering method](https://github.com/juliendelplanque/WindowsPreviewer/wiki/How-to-extend-WP#add-a-windows-ordering-method)
+- [How to contribute](https://github.com/juliendelplanque/Mirage/wiki/How-to-contribute).
+- [How to extend Mirage](https://github.com/juliendelplanque/Mirage/wiki/How-to-extend-Mirage).
+    - [Creating you own view](https://github.com/juliendelplanque/Mirage/wiki/How-to-extend-Mirage#creating-you-own-view)
+    - [Add a windows ordering method](https://github.com/juliendelplanque/Mirage/wiki/How-to-extend-WP#add-a-windows-ordering-method)
