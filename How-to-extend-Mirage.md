@@ -1,28 +1,28 @@
-This page provides documentation about how to extends the Windows Previewer.
+This page provides documentation about how to extends Mirage.
 
 ## Creating you own view
-### Listening to WPModel announcements
-WindowsPreviewer graphical elements are all listening to the announcements of a WPModel object to update their state.
-The following list contains the announcements that can be announced by a WPModel:
+### Listening to MIModel announcements
+WindowsPreviewer graphical elements are all listening to the announcements of a MIModel object to update their state.
+The following list contains the announcements that can be announced by a MIModel:
 
 | Announcement      | Purpose                                                    |
 |:------------------|:-----------------------------------------------------------|
-| WPOpenRequest     | Announced when the previewer is opened.                    |
-| WPWindowSelected  | Announced when the user selected a window in the previewer.|
-| WPCloseRequest    | Announced when the previewer is closed.                    |
+| MIOpenRequest     | Announced when the previewer is opened.                    |
+| MIWindowSelected  | Announced when the user selected a window in the previewer.|
+| MICloseRequest    | Announced when the previewer is closed.                    |
 
-Each graphical element must uses WPModelListener trait and override the following methods (defined in the trait):
+Each graphical element must uses MIModelListener trait and override the following methods (defined in the trait):
 
 | Method                 | Purpose                                                               |
 |:-----------------------|:----------------------------------------------------------------------|
 | #handleOpenRequest:    | Defines what it should do when the previewer is opened.               |
 | #handleWindowSelected: | Defines what it should do when the previewer's current window change. |
-| #handleCloseRequest:   | Defines what if should do when the previwer is closed.                |
+| #handleCloseRequest:   | Defines what if should do when the previewer is closed.                |
 
 These methods receive the corresponding announcement when they are called.
 
 ### Making the view appear in the Setting browser
-To let the user enable/disable the view you created and let WPModel know it can use your view, you have to make it use WPViewSetting trait.
+To let the user enable/disable the view you created and let MIModel know it can use your view, you have to make it use MIViewSetting trait.
 This trait adds methods on the class side and some of them need to be overrided:
 
 | Method        | Purpose                                                                        |
@@ -31,17 +31,17 @@ This trait adds methods on the class side and some of them need to be overrided:
 | #isActivated  | Returns true if the view is enabled, else returns false.                       |
 | #wpSettingOn: | Create the setting node in the setting browser using #buildSettingNamed:with:. |
 
-### Example: WPTaskbarTasksHighlighter
-As an example we will explain how WPTaskbarTasksHighlighter is implemented.
+### Example: MITaskbarTasksHighlighter
+As an example we will explain how MITaskbarTasksHighlighter is implemented.
 This view highlight the taskbar task's button associated with the window currently selected.
 
-#### WPButtonHighlighterMorph
+#### MIButtonHighlighterMorph
 First of all we create an object that inherits from Morph and have the duty to highlight a button given as parameter:
 ~~~
-Morph subclass: #WPButtonHighlighterMorph
+Morph subclass: #MIButtonHighlighterMorph
     instanceVariableNames: ''
     classVariableNames: ''
-    package: 'WindowsPreviewer-Highlighter'
+    package: 'Mirage-Highlighter'
 ~~~
 
 We override the #initialize method:
@@ -63,41 +63,41 @@ highlightButton: aButton
 
 Now we are ready to implement our view.
 
-#### WPTaskbarTasksHighlighter
-Let's create our object that uses WPModelListener and WPViewSetting traits:
+#### MITaskbarTasksHighlighter
+Let's create our object that uses MIModelListener and MIViewSetting traits:
 ~~~
-Object subclass: #WPTaskbarTasksHighlighter
-    uses: WPModelListener + WPViewSetting
+Object subclass: #MITaskbarTasksHighlighter
+    uses: MIModelListener + MIViewSetting
     instanceVariableNames: 'buttonHighlighter'
     classVariableNames: ''
-    package: 'WindowsPreviewer-Highlighter'
+    package: 'Mirage-Highlighter'
 ~~~
 
 with its #initialize method:
 ~~~
 initialize
     super initialize.
-    buttonHighlighter := WPButtonHighlighterMorph new
+    buttonHighlighter := MIButtonHighlighterMorph new
 ~~~
 
 ##### Reacting to announcements
 Now, we define the behavior of the object when the previewer open (it adds the buttonHighlighter as submorph of the background):
 ~~~
-handleOpenRequest: aWPOpenRequest
+handleOpenRequest: aMIOpenRequest
     aWPOpenRequest background addMorph: buttonHighlighter
 ~~~
 
-Then, we define the behavior of the object when the previewer close (it unsubscribes from the WPModel announcements):
+Then, we define the behavior of the object when the previewer close (it unsubscribes from the MIModel announcements):
 ~~~
-handleCloseRequest: aWPCloseRequest
-    aWPCloseRequest model announcer unsubscribe: self
+handleCloseRequest: aMICloseRequest
+    aMICloseRequest model announcer unsubscribe: self
 ~~~
 
 And finally, we define the behavior of the object when the selected window of the previewer change (it highlights the taskbar button corresponding):
 ~~~
-handleWindowSelected: aWPThumbnailSelected
+handleWindowSelected: aMIThumbnailSelected
     buttonHighlighter
-        highlightButton: (aWPThumbnailSelected window worldTaskbar buttonForMorph: aWPThumbnailSelected window)
+        highlightButton: (aWPThumbnailSelected window worldTaskbar buttonForMorph: aMIThumbnailSelected window)
 ~~~
 
 ##### Appearing in the Settings browser
@@ -114,7 +114,7 @@ isActivated
     ^ isActivated
 ~~~
 
-- #wpSettingOn: To actually buid the setting node in the System browser.
+- #wpSettingOn: To actually build the setting node in the System browser.
 ~~~
 wpSettingOn: aBuilder
     <systemsettings>
@@ -124,17 +124,17 @@ wpSettingOn: aBuilder
 ~~~
 
 #### Finished
-The example is now complete. It is already implemented in the 'WindowsPreviewer-Highlighter' package, have a look!
+The example is now complete. It is already implemented in the 'Mirage-Highlighter' package, have a look!
 
 ## Add a windows ordering method
 It is possible to change the order used by the windows previewer to sort windows
 in World at opening.
 
-To do that, just add a method (as an extension) to WPModel that will be called
+To do that, just add a method (as an extension) to MIModel that will be called
 at the previewer opening (to collect windows to use). This method must holds the
 pragma #wpWindowsManagementNamed: with as argument the name of the method.
 
-For example, look at the default windows ordering methods implemented in WPModel:
+For example, look at the default windows ordering methods implemented in MIModel:
 - #useWindowsOrderedByTaskbar
 ~~~
 useWindowsOrderedByTaskbar
@@ -150,11 +150,11 @@ useWindowsOrderedByWorld
 ~~~
 
 ### A (stupid) example: no order ordering method
-A simple (but stupid) example would be to extend WPModel by adding an ordering
+A simple (but stupid) example would be to extend MIModel by adding an ordering
 method that shuffle the windows order at opening. This example should not be
 implemented in real life, this is just to show how to create an ordering method.
 
-The code yould be as simple as this:
+The code would be as simple as this:
 ~~~
 useWindowsShuffled
     <wpWindowsManagementNamed: 'No order (shuffle)'>
